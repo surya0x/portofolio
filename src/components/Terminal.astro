@@ -1,0 +1,35 @@
+---
+import type { Terminal } from "../data/site";
+
+interface Props {
+  data: Terminal;
+  class?: string;
+}
+
+const { data, class: className } = Astro.props;
+---
+
+<div class:list={["term", className]}>
+  <div class="term-bar">
+    <span class="td td-r" aria-hidden="true"></span>
+    <span class="td td-y" aria-hidden="true"></span>
+    <span class="td td-g" aria-hidden="true"></span>
+    <span class="term-title">{data.title}</span>
+  </div>
+  <div class="term-body">
+    {data.lines.map((line) =>
+      line === null ? (
+        <span class="term-line"></span>
+      ) : (
+        <span class="term-line">
+          {line.map((seg) =>
+            seg.tone ? <span class={`tone-${seg.tone}`}>{seg.t}</span> : seg.t
+          )}
+        </span>
+      )
+    )}
+    {data.caret && (
+      <span class="term-line"><span class="tone-accent">$</span> <span class="caret" aria-hidden="true"></span></span>
+    )}
+  </div>
+</div>

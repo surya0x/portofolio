@@ -1,0 +1,104 @@
+---
+import { indexEntries } from "../data/site";
+---
+
+{/* A table of contents, the way a publication opens — this replaces the
+    marketing navbar as the primary way into the page. */}
+<nav class="index band" aria-label="Contents">
+  <div class="shell">
+    <p class="label idx-label rv">Contents</p>
+    <ol>
+      {indexEntries.map((e) => (
+        <li class="rv">
+          <a href={e.href}>
+            <span class="num">{e.num}</span>
+            <span class="name display">{e.label}</span>
+            <span class="meta">{e.meta}</span>
+            <span class="rule-line" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .idx-label {
+    margin-bottom: 1.5rem;
+  }
+
+  ol {
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, auto) 1fr;
+    gap: 0 1.5rem;
+    align-items: baseline;
+    padding-block: clamp(0.7rem, 1.6vw, 1.05rem);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .name {
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    transition: transform 0.45s var(--ease-expo), color 0.3s var(--ease-out);
+  }
+
+  .meta {
+    justify-self: end;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    transition: color 0.3s var(--ease-out);
+  }
+
+  /* Hover slides the title off its baseline and draws a rule under it —
+     motion instead of a hover background. */
+  .rule-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  a:hover .name,
+  a:focus-visible .name {
+    transform: translateX(0.6rem);
+    color: var(--accent);
+  }
+
+  a:hover .meta,
+  a:focus-visible .meta {
+    color: var(--ink);
+  }
+
+  a:hover .rule-line,
+  a:focus-visible .rule-line {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 720px) {
+    a {
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0 1rem;
+    }
+    .meta {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 0.2rem;
+    }
+  }
+</style>

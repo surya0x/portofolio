@@ -1,0 +1,91 @@
+---
+import { profile, indexEntries } from "../data/site";
+---
+
+{/* Deliberately thin. The Index band is the real navigation; this is just a
+    way back up once you are deep in the page. */}
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="mark" href="#top">{profile.name}</a>
+    <nav aria-label="Sections">
+      {indexEntries.map((e) => (
+        <a href={e.href}><span class="n" aria-hidden="true">{e.num}</span>{e.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 3rem;
+  }
+
+  .mark {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  nav a .n {
+    color: var(--faint);
+    font-size: 0.62rem;
+  }
+
+  nav a:hover,
+  nav a.on {
+    color: var(--ink);
+  }
+
+  nav a.on .n {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    nav {
+      gap: 0.9rem;
+    }
+    nav a .n {
+      display: none;
+    }
+  }
+
+  @media (max-width: 460px) {
+    nav a {
+      font-size: 0.62rem;
+    }
+  }
+</style>

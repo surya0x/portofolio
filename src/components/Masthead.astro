@@ -1,0 +1,126 @@
+---
+import { profile, statement, standfirst, spec } from "../data/site";
+---
+
+<header class="masthead">
+  <div class="shell">
+    {/* The name is the kinetic piece — a lattice of tiles the colour wave
+        wanders through, rather than a headline sitting on a hero image. */}
+    <div class="wordmark" data-tile-field data-word={profile.name}>
+      <h1 class="sr-only">{profile.name}</h1>
+    </div>
+
+    <div class="lede">
+      <p class="display statement">
+        {statement.map((line) => (
+          <span class="line">
+            {line.map((word, i) => (
+              <>
+                {i > 0 ? " " : ""}<span class="kin">{word}</span>
+              </>
+            ))}
+          </span>
+        ))}
+      </p>
+
+      <dl class="spec">
+        {spec.map((s) => (
+          <div class="spec-row rv">
+            <dt class="label">{s.k}</dt>
+            <dd>{s.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <p class="prose standfirst rv">{standfirst}</p>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    padding-block: clamp(5rem, 11vw, 8rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  /* Full measure, deliberately oversized — this is the identity. */
+  .wordmark {
+    position: relative;
+    width: 100%;
+    /* Tall enough that width, not height, is what limits the glyphs — a
+       five-letter serif word needs roughly 2.5:1 to fill the measure. */
+    height: clamp(120px, 33vw, 470px);
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .wordmark :global(.tile-field-canvas) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Asymmetric: statement holds the left two-thirds, spec sits in the
+     right margin like a colophon block. Never centred. */
+  .lede {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .statement {
+    font-size: clamp(2.4rem, 7.2vw, 5.6rem);
+  }
+
+  .statement .line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.03em;
+  }
+
+  .statement .kin {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .spec {
+    display: grid;
+    gap: 0.35rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 0.3rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .spec-row dd {
+    color: var(--ink-body);
+    font-size: 0.76rem;
+  }
+
+  .standfirst {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--mid);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 860px) {
+    .lede {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 2rem;
+    }
+    .spec {
+      max-width: 26rem;
+    }
+  }
+</style>

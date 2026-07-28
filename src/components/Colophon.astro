@@ -1,0 +1,89 @@
+---
+import { profile, colophonNote, colophonMeta } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<section id="colophon" class="band" aria-labelledby="colophon-h">
+  <div class="shell">
+    <div class="band-head">
+      <span class="num rv" aria-hidden="true">04</span>
+      <h2 id="colophon-h" class="split">Colophon</h2>
+      <p class="meta rv">{colophonNote}</p>
+    </div>
+
+    <div class="reach">
+      <a class="mail display kin-row" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p class="alt rv">
+        <a class="link-quiet" href={profile.github} target="_blank" rel="noopener">
+          github.com/{profile.githubHandle}
+        </a>
+      </p>
+    </div>
+
+    <dl class="meta-grid">
+      {colophonMeta.map((m) => (
+        <div class="rv">
+          <dt class="label">{m.k}</dt>
+          <dd>{m.v}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <p class="sig rv">
+      <span>© {year} {profile.name}</span>
+      <span aria-hidden="true">·</span>
+      <span>{profile.location}</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .reach {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .mail {
+    display: inline-block;
+    font-size: clamp(1.6rem, 5.2vw, 3.6rem);
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.3s var(--ease-out);
+    word-break: break-word;
+  }
+
+  .mail:hover {
+    color: var(--accent);
+  }
+
+  .alt {
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.5rem clamp(1.5rem, 4vw, 3rem);
+    padding-block: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-grid dd {
+    font-size: 0.74rem;
+    color: var(--ink-body);
+    margin-top: 0.25rem;
+  }
+
+  .sig {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+    border-top: 1px solid var(--rule);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--dim);
+  }
+</style>

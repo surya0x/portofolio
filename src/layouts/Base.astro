@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import { profile } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = profile.title, description = profile.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const favicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fcfcfc'/%3E%3Crect x='14' y='14' width='36' height='36' fill='none' stroke='%23b03f26' stroke-width='3'/%3E%3Crect x='26' y='26' width='12' height='12' fill='%23171614'/%3E%3C/svg%3E";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.githubHandle,
+  description: "Web3 builder since 2021, focused on agentic AI and onchain systems.",
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role,
+  url: profile.github,
+  sameAs: [profile.github],
+  knowsAbout: profile.knowsAbout,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fcfcfc" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href={favicon} />
+
+    <!-- Both faces render above the fold: the serif in the statement, the
+         mono in the spec block. Subset to latin: ~35 KB combined. -->
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      // Runs before first paint. Marks the document as scriptable so the CSS
+      // animation gates engage, and arms a watchdog that un-hides everything
+      // if the animation bundle never arrives.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("reduced");
+        }
+        window.__gsapFail = function () {
+          d.classList.add("no-gsap");
+        };
+        window.__gsapTimer = setTimeout(window.__gsapFail, 4000);
+      })();
+    </script>
+  </head>
+
+  <body id="top">
+    <a class="skip" href="#work">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Outside the smoother: ScrollSmoother transforms #smooth-content,
+         which would break position:fixed on the bar. -->
+    <Nav />
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main>
+          <slot />
+        </main>
+      </div>
+    </div>
+
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

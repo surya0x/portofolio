@@ -1,0 +1,76 @@
+---
+import { milestones } from "../data/site";
+---
+
+<section id="timeline" class="band" aria-labelledby="timeline-h">
+  <div class="shell">
+    <div class="band-head">
+      <span class="num rv" aria-hidden="true">03</span>
+      <h2 id="timeline-h" class="split">Timeline</h2>
+      <p class="meta rv">Five years onchain, and compounding.</p>
+    </div>
+
+    <ol class="years">
+      {milestones.map((m, i) => (
+        <li class="year">
+          <span class="y display">{m.year}</span>
+          <div class="what">
+            <h3 class="kin-row">{m.title}</h3>
+            <p class="prose rv">{m.body}</p>
+          </div>
+          {i === milestones.length - 1 && <span class="now label" aria-hidden="true">now</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .years {
+    list-style: none;
+  }
+
+  .year {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: clamp(1rem, 4vw, 3rem);
+    align-items: start;
+    padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* The year is the display element here, not a caption. */
+  .y {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    transition: color 0.5s var(--ease-out);
+  }
+
+  .year:last-child .y {
+    color: var(--accent);
+  }
+
+  .what h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .now {
+    position: absolute;
+    top: clamp(1.5rem, 3.5vw, 2.5rem);
+    right: 0;
+    color: var(--accent);
+  }
+
+  @media (max-width: 760px) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .now {
+      top: 0.6rem;
+    }
+  }
+</style>

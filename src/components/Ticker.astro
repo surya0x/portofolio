@@ -1,0 +1,52 @@
+---
+import { tickerItems } from "../data/site";
+---
+
+{/* Keyword strip. Skews with scroll velocity — see the kinetic block in
+    animate.ts — so it reacts to the reader rather than just looping. */}
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {[0, 1].map(() => (
+      <span class="run">
+        {tickerItems.map((item) => (
+          <span class="item">{item}<i>/</i></span>
+        ))}
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    border-top: 1px solid var(--rule);
+    padding-block: 0.7rem;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    will-change: transform;
+  }
+
+  .run {
+    display: inline-flex;
+  }
+
+  .item {
+    display: inline-flex;
+    padding-right: 1.6rem;
+  }
+
+  i {
+    font-style: normal;
+    color: var(--faint);
+    padding-left: 1.6rem;
+  }
+</style>

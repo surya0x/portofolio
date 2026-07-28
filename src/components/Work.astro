@@ -1,0 +1,167 @@
+---
+import Terminal from "./Terminal.astro";
+import { projects } from "../data/site";
+---
+
+<section id="work" class="band" aria-labelledby="work-h">
+  <div class="shell">
+    <div class="band-head">
+      <span class="num rv" aria-hidden="true">01</span>
+      <h2 id="work-h" class="split">Work</h2>
+      <p class="meta rv">
+        Four selected. Everything here shipped and has a URL — the rest lives on GitHub.
+      </p>
+    </div>
+
+    <ol class="entries">
+      {projects.map((p) => (
+        <li class="entry">
+          {/* The number rides along in the margin while its entry is on
+              screen — a chapter mark, not a badge. */}
+          <div class="gutter">
+            <span class="num sticky-num">{p.num}</span>
+          </div>
+
+          <article class="body">
+            <header class="head">
+              <h3 class="name kin-row">{p.name}</h3>
+              <p class="summary">{p.summary}</p>
+              <dl class="facts">
+                <div><dt class="label">year</dt><dd>{p.year}</dd></div>
+                <div><dt class="label">role</dt><dd>{p.role}</dd></div>
+                <div><dt class="label">on</dt><dd>{p.chain}</dd></div>
+              </dl>
+            </header>
+
+            <div class="detail">
+              <div class="copy">
+                {p.body.map((para) => <p class="prose rv">{para}</p>)}
+                <ul class="terms rv">
+                  {p.terms.map((t) => <li>{t}</li>)}
+                </ul>
+                <p class="links rv">
+                  {p.links.map((l, i) => (
+                    <>
+                      {i > 0 ? <span class="sep" aria-hidden="true">/</span> : ""}
+                      <a class={l.muted ? "link-quiet" : "link"} href={l.href} target="_blank" rel="noopener">{l.label}</a>
+                    </>
+                  ))}
+                </p>
+              </div>
+
+              {p.terminal && (
+                <div class="aside rv">
+                  <Terminal data={p.terminal} />
+                </div>
+              )}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .entries {
+    list-style: none;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .gutter {
+    position: relative;
+  }
+
+  .sticky-num {
+    position: sticky;
+    top: 5.5rem;
+    display: block;
+    padding-top: 0.5em;
+  }
+
+  .head {
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .name {
+    font-size: clamp(2rem, 5.6vw, 3.8rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .summary {
+    font-family: var(--mono);
+    color: var(--ink);
+    max-width: 46ch;
+    margin-bottom: 1.25rem;
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2.5rem;
+  }
+
+  .facts div {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding-block: 0.3rem;
+  }
+
+  .facts dd {
+    font-size: 0.72rem;
+    color: var(--ink-body);
+  }
+
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  /* Only the featured entry has an aside, so single-column when absent. */
+  .detail:has(> .copy:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy > * + * {
+    margin-top: 1rem;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+
+  .sep {
+    color: var(--faint);
+  }
+
+  @media (max-width: 900px) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .entry {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0 1rem;
+    }
+    .sticky-num {
+      position: static;
+    }
+  }
+</style>
